@@ -24,22 +24,38 @@ namespace MachinMatch
 
         ExampleGenerator? example;
 
-        private void Start(object sender, RoutedEventArgs e)
+        private void GenerateNewExample()
         {
             example = new ExampleGenerator();
             ExampleText.Content = example.ExempleText();
+            Answer.Clear();
+        }
+
+        private void Start(object sender, RoutedEventArgs e)
+        {
+            GenerateNewExample();
         }
 
         private void Check(object sender, RoutedEventArgs e)
         {
             if (example == null)
+            {
                 ExampleText.Content = "Нажмите кнопку старт";
-            int answer = int.Parse(Answer.Text);
-            bool? checkAnswer = example?.Equal(answer);
-            if (checkAnswer == true)
-                ExampleText.Content = "Верно ебать";
+                return;
+            }
+
+            if (int.TryParse(Answer.Text, out int answer))
+            {
+                if (example.Equal(answer))
+                    ExampleText.Content = "Верно ебать";
+                else
+                    ExampleText.Content = "Ебать ты тупой";
+            }
             else
-                ExampleText.Content = "Ебать ты тупой";
+            {
+                ExampleText.Content = "Не хуйня";
+                GenerateNewExample();
+            }  
         }
     }
 }
