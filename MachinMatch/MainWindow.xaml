@@ -7,26 +7,61 @@
         xmlns:materialDesign="clr-namespace:MaterialDesignThemes.Wpf;assembly=MaterialDesignThemes.Wpf"
         PreviewKeyDown="Window_KeyDown"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        <Label x:Name="ExampleText" Content="Здесь будет пример" HorizontalAlignment="Center" Margin="0,183,0,0" VerticalAlignment="Top" Height="34" Width="600" Style="{DynamicResource MaterialDesignLabel}" FontSize="20"/>
-        <TextBox x:Name="Answer"
-         Style="{DynamicResource MaterialDesignFloatingHintTextBox}"
-         materialDesign:HintAssist.Hint="Введите ответ"
-         HorizontalAlignment="Center" 
-         Margin="0,231,0,0" 
-         TextWrapping="Wrap" 
-         VerticalAlignment="Top" 
-         Width="600" Height="37"/>
-        <Button
-  IsEnabled="{Binding DataContext.ControlsEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
-  Style="{StaticResource MaterialDesignIconButton}"
-  ToolTip="MaterialDesignIconButton" HorizontalAlignment="Left" Margin="725,19,0,0" VerticalAlignment="Top" Click="Start" BorderBrush="#FFD81111">
-            <materialDesign:PackIcon
-                Kind="Play" Foreground="#FF00D80D"
-            />
-        </Button>
-        <Button  Content="Проверить" HorizontalAlignment="Center" Margin="0,298,0,0" VerticalAlignment="Top" Click="Check" Style="{DynamicResource MaterialDesignFlatLightBgButton}" Foreground="Black" OpacityMask="#FFA03838" BorderBrush="#FF039EA2" Background="#FF00D3D8"/>
+        Title="MachinMatch"
+        Height="450" Width="800"
+        MinHeight="360" MinWidth="420"
+        WindowStartupLocation="CenterScreen"
+        Background="#F0F4F8">
 
+    <Grid Margin="24">
+        <!-- Кнопка Старт в правом верхнем углу -->
+        <Button Style="{StaticResource MaterialDesignFloatingActionMiniButton}"
+                ToolTip="Новый пример"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Click="Start"
+                Background="#00BFA5"
+                BorderBrush="#00BFA5">
+            <materialDesign:PackIcon Kind="Play" Foreground="White" Width="24" Height="24"/>
+        </Button>
+
+        <!-- Центральная адаптивная карточка -->
+        <materialDesign:Card VerticalAlignment="Center"
+                             HorizontalAlignment="Center"
+                             Width="460"
+                             Padding="32"
+                             UniformCornerRadius="12"
+                             materialDesign:ElevationAssist.Elevation="Dp4">
+            <StackPanel>
+                <!-- Текст примера -->
+                <Label x:Name="ExampleText"
+                       Content="Здесь будет пример"
+                       HorizontalContentAlignment="Center"
+                       Style="{DynamicResource MaterialDesignLabel}"
+                       FontSize="24"
+                       FontWeight="SemiBold"
+                       Foreground="#1E293B"
+                       Margin="0,0,0,24"/>
+
+                <!-- Поле ввода ответа (без жесткого Height, чтобы не обрезался Hint) -->
+                <TextBox x:Name="Answer"
+                         Style="{DynamicResource MaterialDesignFloatingHintTextBox}"
+                         materialDesign:HintAssist.Hint="Введите ответ (Ctrl + Enter)"
+                         materialDesign:TextFieldAssist.HasClearButton="True"
+                         FontSize="18"
+                         Margin="0,0,0,28"/>
+
+                <!-- Кнопка проверки на всю ширину карточки -->
+                <Button Content="Проверить"
+                        Click="Check"
+                        Style="{DynamicResource MaterialDesignRaisedButton}"
+                        Height="44"
+                        FontSize="16"
+                        materialDesign:ButtonAssist.CornerRadius="8"
+                        Background="#00ACC1"
+                        BorderBrush="#00ACC1"
+                        Foreground="White"/>
+            </StackPanel>
+        </materialDesign:Card>
     </Grid>
 </Window>

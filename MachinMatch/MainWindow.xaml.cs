@@ -53,7 +53,7 @@ namespace MachinMatch
             }
         }
 
-        // Обработка физических клавишь
+        // Обработка физических клавиш
         private void Window_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key == Key.Escape)
@@ -64,8 +64,13 @@ namespace MachinMatch
             if (e.Key == Key.Enter)
             {
                 CheckExample();
+            }
+
+            if (e.Key == Key.Enter && Keyboard.Modifiers == ModifierKeys.Control)
+            {
+                GenerateNewExample();
                 e.Handled = true;
-            }    
+            }
         }
 
 
