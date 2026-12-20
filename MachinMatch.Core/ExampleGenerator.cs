@@ -11,22 +11,20 @@ namespace MachinMatch.Core
         private int number2;
         private int operationNumber;
 
-        Random random = new Random();
-
         public ExampleGenerator()
         {
-            number1 = random.Next(1, 1000);
-            number2 = random.Next(1, 1000);
-            operationNumber = random.Next(1, 3);
+            number1 = Random.Shared.Next(1, 1000);
+            number2 = Random.Shared.Next(1, 1000);
+            operationNumber = Random.Shared.Next(1, 4);
         }
 
         public bool Equal(int answer)
         {
             switch (operationNumber)
             {
-                case 0:
-                    return number1 + number2 == answer;
                 case 1:
+                    return number1 + number2 == answer;
+                case 2:
                     return number1 - number2 == answer;
                 case 3:
                     return number1 * number2 == answer;
@@ -39,9 +37,9 @@ namespace MachinMatch.Core
         {
             switch (operationNumber)
             {
-                case 0:
-                    return $"{number1} + {number2}";
                 case 1:
+                    return $"{number1} + {number2}";
+                case 2:
                     return $"{number1} - {number2}";
                 case 3:
                     return $"{number1} * {number2}";
