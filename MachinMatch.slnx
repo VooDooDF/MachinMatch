@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MachinMatch.Core/MachinMatch.Core.csproj" />
+  <Project Path="MachinMatch/MachinMatch.csproj" />
+</Solution>
