@@ -33,6 +33,14 @@
                              UniformCornerRadius="12"
                              materialDesign:ElevationAssist.Elevation="Dp4">
             <StackPanel>
+                <!-- Таймер -->
+                <Label x:Name="TimerText"
+                        Content="00:00"
+                        HorizontalContentAlignment="Center"
+                        FontSize="16"
+                        Foreground="#64748B"
+                        Margin="0,0,0,8"/>
+
                 <!-- Текст примера -->
                 <Label x:Name="ExampleText"
                        Content="Здесь будет пример"

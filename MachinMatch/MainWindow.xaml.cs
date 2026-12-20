@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
+using System.Windows.Threading;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
@@ -17,12 +18,22 @@ namespace MachinMatch
     /// </summary>
     public partial class MainWindow : Window
     {
+        private DispatcherTimer _timer = new DispatcherTimer();
+        private ExampleGenerator? example;
+        private int _secondsElapsed = 0;
+
         public MainWindow()
         {
             InitializeComponent();
+            _timer.Interval = TimeSpan.FromSeconds(1);
+            _timer.Tick += Timer_Tick;
         }
 
-        ExampleGenerator? example;
+        private void Timer_Tick(object? sender, EventArgs e)
+        {
+            _secondsElapsed++;
+            TimerText.Content = TimeSpan.FromSeconds(_secondsElapsed).ToString(@"mm\:ss");
+        }
 
         private void GenerateNewExample()
         {
@@ -30,6 +41,10 @@ namespace MachinMatch
             ExampleText.Content = example.ExempleText();
             Answer.Clear();
             Answer.Focus();
+
+            _secondsElapsed = 0;
+            TimerText.Content = "00:00";
+            _timer.Start();
         }
 
         private void CheckExample()
@@ -43,7 +58,10 @@ namespace MachinMatch
             if (int.TryParse(Answer.Text, out int answer))
             {
                 if (example.Equal(answer))
+                {
                     ExampleText.Content = "Верно ебать";
+                    _timer.Stop();
+                }
                 else
                     ExampleText.Content = "Ебать ты тупой";
             }
