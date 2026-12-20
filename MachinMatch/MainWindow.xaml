@@ -4,13 +4,28 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MachinMatch"
+        xmlns:materialDesign="clr-namespace:MaterialDesignThemes.Wpf;assembly=MaterialDesignThemes.Wpf"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-        <Label x:Name="ExampleText" Content="Здесь будет пример" HorizontalAlignment="Center" Margin="0,183,0,0" VerticalAlignment="Top" Height="34" Width="600"/>
-        <TextBox x:Name="Answer" HorizontalAlignment="Center" Margin="0,231,0,0" TextWrapping="Wrap" Text="Введите ответ" VerticalAlignment="Top" Width="600"/>
-        <Button Content="Старт" HorizontalAlignment="Left" Margin="735,19,0,0" VerticalAlignment="Top" Click="Button_Click"/>
-        <Button Content="Проверить" HorizontalAlignment="Center" Margin="0,281,0,0" VerticalAlignment="Top" Click="Button_Click_1"/>
+        <Label x:Name="ExampleText" Content="Здесь будет пример" HorizontalAlignment="Center" Margin="0,183,0,0" VerticalAlignment="Top" Height="34" Width="600" Style="{DynamicResource MaterialDesignLabel}" FontSize="20"/>
+        <TextBox x:Name="Answer"
+         Style="{StaticResource MaterialDesignOutlinedTextBox}"
+         materialDesign:HintAssist.Hint="Введите ответ"
+         HorizontalAlignment="Center" 
+         Margin="0,231,0,0" 
+         TextWrapping="Wrap" 
+         VerticalAlignment="Top" 
+         Width="600"/>
+        <Button Background="{DynamicResource MaterialDesign.Brush.TextBox.FilledBackground}"
+  IsEnabled="{Binding DataContext.ControlsEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
+  Style="{StaticResource MaterialDesignIconButton}"
+  ToolTip="MaterialDesignIconButton" HorizontalAlignment="Left" Margin="725,19,0,0" VerticalAlignment="Top" Click="Start">
+            <materialDesign:PackIcon
+                Kind="Play"
+            />
+        </Button>
+        <Button Content="Проверить" HorizontalAlignment="Center" Margin="0,298,0,0" VerticalAlignment="Top" Click="Check"/>
 
     </Grid>
 </Window>

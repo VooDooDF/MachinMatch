@@ -24,13 +24,13 @@ namespace MachinMatch
 
         ExampleGenerator? example;
 
-        private void Button_Click(object sender, RoutedEventArgs e)
+        private void Start(object sender, RoutedEventArgs e)
         {
             example = new ExampleGenerator();
             ExampleText.Content = example.ExempleText();
         }
 
-        private void Button_Click_1(object sender, RoutedEventArgs e)
+        private void Check(object sender, RoutedEventArgs e)
         {
             if (example == null)
                 ExampleText.Content = "Нажмите кнопку старт";
