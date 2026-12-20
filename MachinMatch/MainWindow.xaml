@@ -10,22 +10,22 @@
     <Grid>
         <Label x:Name="ExampleText" Content="Здесь будет пример" HorizontalAlignment="Center" Margin="0,183,0,0" VerticalAlignment="Top" Height="34" Width="600" Style="{DynamicResource MaterialDesignLabel}" FontSize="20"/>
         <TextBox x:Name="Answer"
-         Style="{StaticResource MaterialDesignOutlinedTextBox}"
+         Style="{DynamicResource MaterialDesignFloatingHintTextBox}"
          materialDesign:HintAssist.Hint="Введите ответ"
          HorizontalAlignment="Center" 
          Margin="0,231,0,0" 
          TextWrapping="Wrap" 
          VerticalAlignment="Top" 
-         Width="600"/>
-        <Button Background="{DynamicResource MaterialDesign.Brush.TextBox.FilledBackground}"
+         Width="600" Height="37"/>
+        <Button
   IsEnabled="{Binding DataContext.ControlsEnabled, RelativeSource={RelativeSource FindAncestor, AncestorType=Window}}"
   Style="{StaticResource MaterialDesignIconButton}"
-  ToolTip="MaterialDesignIconButton" HorizontalAlignment="Left" Margin="725,19,0,0" VerticalAlignment="Top" Click="Start">
+  ToolTip="MaterialDesignIconButton" HorizontalAlignment="Left" Margin="725,19,0,0" VerticalAlignment="Top" Click="Start" BorderBrush="#FFD81111">
             <materialDesign:PackIcon
-                Kind="Play"
+                Kind="Play" Foreground="#FF00D80D"
             />
         </Button>
-        <Button Content="Проверить" HorizontalAlignment="Center" Margin="0,298,0,0" VerticalAlignment="Top" Click="Check"/>
+        <Button  Content="Проверить" HorizontalAlignment="Center" Margin="0,298,0,0" VerticalAlignment="Top" Click="Check" Style="{DynamicResource MaterialDesignFlatLightBgButton}" Foreground="Black" OpacityMask="#FFA03838" BorderBrush="#FF039EA2" Background="#FF00D3D8"/>
 
     </Grid>
 </Window>
