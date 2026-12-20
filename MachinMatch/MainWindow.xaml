@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MachinMatch"
         xmlns:materialDesign="clr-namespace:MaterialDesignThemes.Wpf;assembly=MaterialDesignThemes.Wpf"
+        PreviewKeyDown="Window_KeyDown"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>

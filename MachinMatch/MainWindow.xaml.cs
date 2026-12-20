@@ -29,14 +29,10 @@ namespace MachinMatch
             example = new ExampleGenerator();
             ExampleText.Content = example.ExempleText();
             Answer.Clear();
+            Answer.Focus();
         }
 
-        private void Start(object sender, RoutedEventArgs e)
-        {
-            GenerateNewExample();
-        }
-
-        private void Check(object sender, RoutedEventArgs e)
+        private void CheckExample()
         {
             if (example == null)
             {
@@ -53,9 +49,35 @@ namespace MachinMatch
             }
             else
             {
-                ExampleText.Content = "Не хуйня";
                 GenerateNewExample();
-            }  
+            }
+        }
+
+        // Обработка физических клавишь
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Escape)
+            {
+                Close();
+            }
+
+            if (e.Key == Key.Enter)
+            {
+                CheckExample();
+                e.Handled = true;
+            }    
+        }
+
+
+        // Обработка GUI кнопок
+        private void Start(object sender, RoutedEventArgs e)
+        {
+            GenerateNewExample();
+        }
+
+        private void Check(object sender, RoutedEventArgs e)
+        {
+            CheckExample();
         }
     }
 }
